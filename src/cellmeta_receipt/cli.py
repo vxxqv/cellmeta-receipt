@@ -4,13 +4,14 @@ import argparse
 import json
 import sys
 
+from .axis import compare_axis
 from .compare import MAX_DETAILS, compare
-from .inputs import InputError, load_policy, load_snapshot
+from .inputs import InputError, load_observation_axis, load_policy, load_snapshot
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", action="version", version="cellmeta-receipt 0.1.0")
+    parser.add_argument("--version", action="version", version="cellmeta-receipt 0.2.0")
     subcommands = parser.add_subparsers(dest="command", required=True)
     check = subcommands.add_parser("check", help="compare two typed observation snapshots")
     check.add_argument("before")
@@ -18,13 +19,28 @@ def main(argv=None):
     check.add_argument("--policy", help="JSON policy declaring permitted transformations")
     check.add_argument("--counts-only", action="store_true", help="omit all row and column detail")
     check.add_argument("--max-details", type=int, default=100, help=f"keep at most this many details (0 to {MAX_DETAILS})")
+    axis = subcommands.add_parser("check-axis", help="check that exported observations bind to a metadata snapshot")
+    axis.add_argument("metadata", help="typed metadata snapshot JSON")
+    axis.add_argument("observations", help="ordered UTF-8 sidecar with one observation ID per line")
+    axis.add_argument("--binding", choices=("keyed", "positional"), required=True)
+    axis.add_argument("--expected-observations", help="exact selected roster for keyed binding")
+    axis.add_argument("--counts-only", action="store_true", help="omit all observation details")
+    axis.add_argument("--max-details", type=int, default=100, help=f"keep at most this many details (0 to {MAX_DETAILS})")
     args = parser.parse_args(argv)
     try:
-        before = load_snapshot(args.before)
-        after = load_snapshot(args.after)
-        result = compare(before, after, load_policy(args.policy), max_details=args.max_details, counts_only=args.counts_only)
+        if args.command == "check-axis":
+            metadata = load_snapshot(args.metadata)
+            observations = load_observation_axis(args.observations)
+            roster = load_observation_axis(args.expected_observations) if args.expected_observations is not None else None
+            result = compare_axis(metadata, observations, args.binding, roster,
+                                  max_details=args.max_details, counts_only=args.counts_only)
+        else:
+            before = load_snapshot(args.before)
+            after = load_snapshot(args.after)
+            result = compare(before, after, load_policy(args.policy), max_details=args.max_details, counts_only=args.counts_only)
     except (InputError, OSError) as error:
-        print(f"cellmeta-receipt: {error}", file=sys.stderr)
+        message = "invalid axis input or options" if args.command == "check-axis" and args.counts_only else error
+        print(f"cellmeta-receipt: {message}", file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False))
     return 0 if result["compatible"] else 1

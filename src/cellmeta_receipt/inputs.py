@@ -58,6 +58,12 @@ class Snapshot:
 
 
 @dataclass(frozen=True)
+class ObservationAxis:
+    identifiers: tuple[str, ...]
+    sha256: str
+
+
+@dataclass(frozen=True)
 class Rule:
     destination: str
     kind_change: tuple[str, str] | None = None
@@ -181,6 +187,35 @@ def _read_json(path, max_bytes=MAX_BYTES):
 def load_snapshot(path):
     value, digest = _read_json(path)
     return snapshot_from_data(value, digest=digest)
+
+
+def load_observation_axis(path):
+    """Read and hash a bounded UTF-8 sidecar holding one literal ID per line."""
+    path = Path(path)
+    # A character can occupy four UTF-8 bytes, plus an optional BOM and CRLF.
+    line_limit = MAX_TEXT * 4 + 5
+    digest = hashlib.sha256()
+    identifiers = {}
+    total_bytes = 0
+    with path.open("rb") as handle:
+        for number, raw_line in enumerate(iter(lambda: handle.readline(line_limit + 1), b""), 1):
+            where = f"{path.name} line {number}"
+            total_bytes += len(raw_line)
+            if total_bytes > MAX_BYTES or number > MAX_OBSERVATIONS:
+                raise InputError(f"{path.name} exceeds {MAX_BYTES} bytes or {MAX_OBSERVATIONS} observations")
+            if len(raw_line) > line_limit:
+                raise InputError(f"{where} exceeds the maximum UTF-8 line length")
+            digest.update(raw_line)
+            clean_line = raw_line[:-2] if raw_line.endswith(b"\r\n") else raw_line.removesuffix(b"\n")
+            try:
+                value = clean_line.decode("utf-8-sig" if number == 1 else "utf-8")
+            except UnicodeError as error:
+                raise InputError(f"{where} must be valid UTF-8") from error
+            identifier = _text(value, where, identifier=True)
+            if identifier in identifiers:
+                raise InputError(f"{where} duplicates the observation ID on line {identifiers[identifier]}")
+            identifiers[identifier] = number
+    return ObservationAxis(tuple(identifiers), digest.hexdigest())
 
 
 def snapshot_from_data(value, *, digest=None):
