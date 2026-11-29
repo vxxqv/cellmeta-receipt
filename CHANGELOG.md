@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Keep invalid snapshot and policy details out of counts-only comparison diagnostics. A detailed comparison keeps the existing local diagnostics.
+- Explain the receipt count fields, replay, and what to check before sharing.
+
 ## 0.2.0
 
 - Check a typed metadata snapshot against a separate observation axis with `check-axis`. Specify keyed or positional consumption, or supply an exact selected roster for keyed binding.
