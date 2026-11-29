@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use CellMeta Receipt, cite the exact release."
+title: "CellMeta Receipt"
+type: software
+version: "0.1.0"
+license: MIT
+date-released: 2026-11-29
+authors:
+  - family-names: Patni
+    given-names: Vivaan
+    orcid: "https://orcid.org/0009-0005-1859-5107"
+repository-code: "https://github.com/vxxqv/cellmeta-receipt"
+url: "https://vxxqv.github.io/cellmeta-receipt/"
