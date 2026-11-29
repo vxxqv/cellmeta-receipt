@@ -39,6 +39,8 @@ All four outputs use four synthetic observations and zero feature rows. The firs
 
 `--counts-only` omits detailed names, IDs, category declarations, and values. It retains aggregate counts, dimensions, and artifact hashes. Detailed reports include up to 100 records by default. Use `--max-details N` for up to 1,000, while counts always cover the complete comparison.
 
+[Receipt fields, replay examples, and sharing guidance](docs/receipt-format.md)
+
 ## Check metadata against an observation axis
 
 `check-axis` compares a typed metadata snapshot with the observation sidecar from the export a downstream tool will use. Choose `keyed` if the consumer joins by ID or `positional` if it binds the two inputs row by row. To use a subset with keyed binding, declare its exact expected IDs in a separate roster.
