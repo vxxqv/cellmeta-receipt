@@ -26,6 +26,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install .
+      - name: Confirm installed version
+        run: python -c "from importlib.metadata import version; from subprocess import check_output; assert check_output(['cellmeta-receipt', '--version'], text=True).strip() == 'cellmeta-receipt ' + version('cellmeta-receipt')"
       - run: python -B -m unittest discover -s tests -v
       - run: cellmeta-receipt check fixtures/before.json fixtures/after-control.json --policy fixtures/allow-row-reorder.json --counts-only
 

@@ -96,7 +96,7 @@
       <div class="guide-sections">
         <section aria-labelledby="install-title">
           <h3 id="install-title">Install and export</h3>
-          <p>Use Python 3.11 or newer. Install the <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.2.0">v0.2.0 wheel</a>, or run this command from the <a href="https://doi.org/10.5281/zenodo.24662726">archived source and fixtures</a>:</p>
+          <p>Use Python 3.11 or newer. Install the <a href="https://github.com/vxxqv/cellmeta-receipt/releases/latest">latest release wheel</a>, or run this command from the <a href="https://doi.org/10.5281/zenodo.24661662">archived source and fixtures</a>:</p>
           <pre><code>python -m pip install .</code></pre>
           <p>The H5AD adapter reads <code>.obs</code>. The R adapter exports <code>colData()</code> and can export Seurat observation metadata from a trusted open object. The comparison works on typed snapshots of observation metadata.</p>
         </section>
@@ -110,6 +110,7 @@
         <section aria-labelledby="share-title">
           <h3 id="share-title">Share a summary</h3>
           <p>Add <code>--counts-only</code> to omit observation IDs, column names, and values from the findings. The receipt still contains totals and fingerprints. Review them before sharing. The browser accepts JSON receipts up to 32 MiB.</p>
+          <p><a href="https://github.com/vxxqv/cellmeta-receipt/blob/main/docs/receipt-format.md">Read and share a metadata receipt</a></p>
         </section>
         <section aria-labelledby="axis-title">
           <h3 id="axis-title">Check observation alignment</h3>

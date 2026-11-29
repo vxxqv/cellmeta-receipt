@@ -202,6 +202,30 @@ class ReceiptTests(unittest.TestCase):
         with self.assertRaisesRegex(InputError, "requires expectCategory"):
             self.policy(columnMappings=[{"from": "left", "allowKind": {"from": "string", "to": "category"}}])
 
+    def test_counts_only_keeps_invalid_snapshot_and_policy_details_out_of_diagnostics(self):
+        before = FIXTURES / "before.json"
+        invalid_snapshot = json.loads(before.read_bytes())
+        duplicate = {**invalid_snapshot["observations"][0], "id": "private-id"}
+        invalid_snapshot["observations"] = [duplicate, duplicate]
+        bad_snapshot = self.json_file("private-snapshot.json", invalid_snapshot)
+        policy = self.json_file("private-policy.json", {
+            "schemaVersion": 1, "columnMappings": [{"from": "private-column"}],
+        })
+        for inputs, detail in (
+            ((bad_snapshot, before), "private-id"),
+            ((before, before, "--policy", policy), "private-column"),
+            ((self.directory / "private-missing-file.json", before), "private-missing-file"),
+        ):
+            with self.subTest(detail=detail):
+                detailed = self.cli("check", *inputs)
+                aggregate = self.cli("check", *inputs, "--counts-only")
+                self.assertEqual(detailed.returncode, 2)
+                self.assertEqual(aggregate.returncode, 2)
+                self.assertEqual(detailed.stdout, "")
+                self.assertEqual(aggregate.stdout, "")
+                self.assertIn(detail, detailed.stderr)
+                self.assertEqual(aggregate.stderr, "cellmeta-receipt: invalid comparison input or options\n")
+
     def test_cli_exit_codes_and_exact_replay(self):
         before = FIXTURES / "before.json"
         control = FIXTURES / "after-control.json"

@@ -11,7 +11,7 @@ from .inputs import InputError, load_observation_axis, load_policy, load_snapsho
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", action="version", version="cellmeta-receipt 0.2.0")
+    parser.add_argument("--version", action="version", version="cellmeta-receipt 0.2.1")
     subcommands = parser.add_subparsers(dest="command", required=True)
     check = subcommands.add_parser("check", help="compare two typed observation snapshots")
     check.add_argument("before")
@@ -39,7 +39,9 @@ def main(argv=None):
             after = load_snapshot(args.after)
             result = compare(before, after, load_policy(args.policy), max_details=args.max_details, counts_only=args.counts_only)
     except (InputError, OSError) as error:
-        message = "invalid axis input or options" if args.command == "check-axis" and args.counts_only else error
+        message = error
+        if args.counts_only:
+            message = "invalid axis input or options" if args.command == "check-axis" else "invalid comparison input or options"
         print(f"cellmeta-receipt: {message}", file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False))
