@@ -20,6 +20,28 @@ For positional binding of a selected cohort, export a typed metadata snapshot fo
 
 The axis and optional roster use plain UTF-8, one literal ID per line, with no header. The parser accepts an initial UTF-8 BOM, LF or CRLF, or a final ID without a line break. It preserves case, spaces in nonblank IDs, Unicode spelling, and distinct IDs such as `001`, `1`, and `NA`. A blank or duplicate line, control character, or malformed UTF-8 is an input error. Each sidecar is limited to 64 MiB, 100,000 observations, and 4,096 characters per ID. The typed snapshot uses the existing validated JSON format.
 
+## Reorder a complete metadata snapshot
+
+Use `align-axis` when the sidecar and metadata contain the same full set of IDs
+and a downstream step requires positional binding. Pass a new output path.
+
+```sh
+cellmeta-receipt align-axis metadata.json observations.tsv --output aligned.json
+cellmeta-receipt check-axis aligned.json observations.tsv --binding positional --counts-only
+```
+
+From a repository checkout, use `fixtures/before.json` and
+`fixtures/align-observations.tsv` for a complete synthetic example. Positional
+preflight returns `1` for the original snapshot and `0` for the aligned one.
+
+The command preserves each row's typed values and the original column and category
+declarations. The output is a derived snapshot. Keep the original snapshot for
+its exporter metadata and native-file fingerprint. Exit `0` means a complete
+aligned file was written. Exit `1` reports membership mismatch counts, and exit
+`2` covers invalid inputs or output errors. The original files remain available
+for comparison. To reduce the cohort, first export the intended subset and
+check its selection separately.
+
 ## Interpret the result
 
 With metadata `001`, `1`, `O-3` and axis `O-3`, `001`, `1`, keyed binding passes and records one expected order change. Positional binding blocks at the first different shared position. If an export should contain exactly `O-3` and `001`, declare those IDs in the roster. A same-length export containing `O-3` and `1` then flags both the missing and unexpected axis IDs.
