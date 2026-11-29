@@ -76,7 +76,7 @@ source("integrations/export_r_obs.R")
 writeLines(cellmeta_snapshot(converted, columns = c("donor_code", "grade")), "converted.json")
 ```
 
-The native fixture verifies the H5AD and Bioconductor adapters. The Seurat accessor follows SeuratObject's documented metadata interface and still needs its own converter replay. This checks observation metadata. Assay values, feature metadata, embeddings, and coordinate alignment need separate validation. [AnnData metadata mapping](https://anndatar.scverse.org/reference/as_SingleCellExperiment.html) · [Seurat metadata mapping](https://anndatar.scverse.org/reference/as_Seurat.html)
+The synthetic Seurat replay used anndataR 1.2.3 and SeuratObject 5.4.0. A strict comparison found zero changes in four selected observation columns after conversion from H5AD. A separate Seurat control with deliberately altered metadata produced six findings. Assay values, feature metadata, embeddings, and coordinate alignment need separate validation. [Seurat fixture and commands](fixtures/seurat/README.md) · [AnnData metadata mapping](https://anndatar.scverse.org/reference/as_SingleCellExperiment.html) · [Seurat metadata mapping](https://anndatar.scverse.org/reference/as_Seurat.html)
 
 ## Development
 

@@ -1,0 +1,32 @@
+{
+  "compatible": true,
+  "counts": {
+    "byKind": {},
+    "expected": 0,
+    "unexpected": 0
+  },
+  "details": [],
+  "detailsOmitted": 0,
+  "inputs": {
+    "after": {
+      "nativeSHA256": "b6cf2d234666d1540d8e93556ed8d99aa5803576f43ff86c5074f67920292683",
+      "snapshotSHA256": "77d3383c57ef54b945d4c3b900efb469fd9210cc3be4df5d57eebf7fb29618ec"
+    },
+    "before": {
+      "nativeSHA256": "4d1b18bbcb7bc60b3575ab67ecd5426b6cf8fb732b976b488721e010c84313f5",
+      "snapshotSHA256": "26411e21c1c557c28b77814f941049f50eb1fd173e923054cc7d95c879893335"
+    },
+    "policySHA256": null
+  },
+  "schemaVersion": 1,
+  "shape": {
+    "after": {
+      "columns": 4,
+      "observations": 4
+    },
+    "before": {
+      "columns": 4,
+      "observations": 4
+    }
+  }
+}

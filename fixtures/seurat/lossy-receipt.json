@@ -1,0 +1,123 @@
+{
+  "compatible": false,
+  "counts": {
+    "byKind": {
+      "kind_changed": 1,
+      "value_changed": 5
+    },
+    "expected": 0,
+    "unexpected": 6
+  },
+  "details": [
+    {
+      "after": {
+        "kind": "integer",
+        "name": "donor_code"
+      },
+      "before": {
+        "kind": "string",
+        "name": "donor_code"
+      },
+      "kind": "kind_changed",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "integer",
+        "value": "1"
+      },
+      "before": {
+        "kind": "string",
+        "value": "001"
+      },
+      "column": "donor_code",
+      "destinationColumn": "donor_code",
+      "kind": "value_changed",
+      "observation": "O-03",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "string",
+        "value": null
+      },
+      "before": {
+        "kind": "string",
+        "value": "NA"
+      },
+      "column": "review",
+      "destinationColumn": "review",
+      "kind": "value_changed",
+      "observation": "O-03",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "integer",
+        "value": "10"
+      },
+      "before": {
+        "kind": "string",
+        "value": "010"
+      },
+      "column": "donor_code",
+      "destinationColumn": "donor_code",
+      "kind": "value_changed",
+      "observation": "O-01",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "integer",
+        "value": "2"
+      },
+      "before": {
+        "kind": "string",
+        "value": "002"
+      },
+      "column": "donor_code",
+      "destinationColumn": "donor_code",
+      "kind": "value_changed",
+      "observation": "O-04",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "integer",
+        "value": "1"
+      },
+      "before": {
+        "kind": "string",
+        "value": "001"
+      },
+      "column": "donor_code",
+      "destinationColumn": "donor_code",
+      "kind": "value_changed",
+      "observation": "O-02",
+      "status": "unexpected"
+    }
+  ],
+  "detailsOmitted": 0,
+  "inputs": {
+    "after": {
+      "nativeSHA256": "30df46414ac83b04ee9ff62358166c1312ba65da7acddd06abf3b33cc72cc152",
+      "snapshotSHA256": "afd330b3dfd7834cada8b5f897579f84ef717a27a96b7817b0c0229f00d1952e"
+    },
+    "before": {
+      "nativeSHA256": "b6cf2d234666d1540d8e93556ed8d99aa5803576f43ff86c5074f67920292683",
+      "snapshotSHA256": "77d3383c57ef54b945d4c3b900efb469fd9210cc3be4df5d57eebf7fb29618ec"
+    },
+    "policySHA256": null
+  },
+  "schemaVersion": 1,
+  "shape": {
+    "after": {
+      "columns": 4,
+      "observations": 4
+    },
+    "before": {
+      "columns": 4,
+      "observations": 4
+    }
+  }
+}
