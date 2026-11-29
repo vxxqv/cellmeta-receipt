@@ -74,6 +74,34 @@ class ReceiptTests(unittest.TestCase):
         self.assertTrue(result["compatible"])
         self.assertEqual(result["counts"], {"expected": 0, "unexpected": 0, "byKind": {}})
 
+    def test_native_seurat_replay_fingerprints_and_differences(self):
+        folder = FIXTURES / "seurat"
+        for baseline, candidate, expected, unexpected in (
+            ("before", "converted", 0, 0),
+            ("before", "native-before", 0, 0),
+            ("native-before", "typed-reorder", 1, 0),
+            ("native-before", "lossy", 0, 6),
+        ):
+            with self.subTest(candidate=candidate):
+                before = folder / f"{baseline}.json"
+                after = folder / f"{candidate}.json"
+                arguments = ["check", before, after]
+                if expected:
+                    arguments.extend(("--policy", folder / "allow-row-reorder.json"))
+                process = self.cli(*arguments)
+                self.assertEqual(process.returncode, int(bool(unexpected)), process.stderr)
+                observed = json.loads(process.stdout)
+                saved = json.loads((folder / f"{candidate}-receipt.json").read_bytes())
+                self.assertEqual(observed, saved)
+                self.assertEqual(observed["counts"]["expected"], expected)
+                self.assertEqual(observed["counts"]["unexpected"], unexpected)
+                native_before = folder / ("before.h5ad" if baseline == "before" else f"{baseline}.rds")
+                native_after = folder / f"{candidate}.rds"
+                self.assertEqual(observed["inputs"]["before"]["nativeSHA256"],
+                                 sha256(native_before.read_bytes()).hexdigest())
+                self.assertEqual(observed["inputs"]["after"]["nativeSHA256"],
+                                 sha256(native_after.read_bytes()).hexdigest())
+
     def test_declared_rename_and_category_to_string_keep_observed_evidence(self):
         before = self.snapshot("left.json", [{"name": "phase", "kind": "category", "ordered": True,
                                                "levels": ["warm", "cold", "unused"]}], [("cell", ["warm"])])

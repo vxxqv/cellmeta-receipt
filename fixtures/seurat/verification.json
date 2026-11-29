@@ -1,0 +1,43 @@
+{
+  "cli": "cellmeta-receipt 0.1.0",
+  "R": {
+    "R": "4.6.1",
+    "SeuratObject": "5.4.0",
+    "Matrix": "1.7.5",
+    "jsonlite": "2.0.0",
+    "anndataR": "1.2.3",
+    "rhdf5": "2.56.1",
+    "Seurat": "6.0.0"
+  },
+  "comparisons": {
+    "native-before": {
+      "exit": 0,
+      "byKind": {},
+      "expected": 0,
+      "unexpected": 0
+    },
+    "typed-reorder": {
+      "exit": 0,
+      "byKind": {
+        "row_reordered": 1
+      },
+      "expected": 1,
+      "unexpected": 0
+    },
+    "lossy": {
+      "exit": 1,
+      "byKind": {
+        "kind_changed": 1,
+        "value_changed": 5
+      },
+      "expected": 0,
+      "unexpected": 6
+    },
+    "converted": {
+      "exit": 0,
+      "byKind": {},
+      "expected": 0,
+      "unexpected": 0
+    }
+  }
+}
