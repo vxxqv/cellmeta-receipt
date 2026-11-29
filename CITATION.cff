@@ -3,6 +3,7 @@ message: "If you use CellMeta Receipt, cite the exact release."
 title: "CellMeta Receipt"
 type: software
 version: "0.2.1"
+doi: "10.5281/zenodo.24664720"
 license: MIT
 date-released: 2026-11-29
 authors:
