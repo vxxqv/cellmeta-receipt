@@ -135,3 +135,11 @@ pre { margin: .43rem 0; padding: .66rem .76rem; border: 1px solid var(--line); b
   .filters > div { min-width: 0; }
   .provenance dl, .guide { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 25rem) {
+  .actions { grid-template-columns: minmax(0, 1fr); width: 100%; }
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}
