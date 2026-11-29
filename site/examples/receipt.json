@@ -1,0 +1,142 @@
+{
+  "compatible": false,
+  "counts": {
+    "byKind": {
+      "kind_changed": 2,
+      "value_changed": 5
+    },
+    "expected": 0,
+    "unexpected": 7
+  },
+  "details": [
+    {
+      "after": {
+        "kind": "integer",
+        "name": "donor_code"
+      },
+      "before": {
+        "kind": "string",
+        "name": "donor_code"
+      },
+      "kind": "kind_changed",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "string",
+        "name": "grade"
+      },
+      "before": {
+        "kind": "category",
+        "levels": [
+          "low",
+          "middle",
+          "high",
+          "unused"
+        ],
+        "name": "grade",
+        "ordered": true
+      },
+      "kind": "kind_changed",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "integer",
+        "value": "1"
+      },
+      "before": {
+        "kind": "string",
+        "value": "001"
+      },
+      "column": "donor_code",
+      "destinationColumn": "donor_code",
+      "kind": "value_changed",
+      "observation": "cell-3",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "string",
+        "value": null
+      },
+      "before": {
+        "kind": "string",
+        "value": "NA"
+      },
+      "column": "review",
+      "destinationColumn": "review",
+      "kind": "value_changed",
+      "observation": "cell-3",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "integer",
+        "value": "10"
+      },
+      "before": {
+        "kind": "string",
+        "value": "010"
+      },
+      "column": "donor_code",
+      "destinationColumn": "donor_code",
+      "kind": "value_changed",
+      "observation": "cell-1",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "integer",
+        "value": "2"
+      },
+      "before": {
+        "kind": "string",
+        "value": "002"
+      },
+      "column": "donor_code",
+      "destinationColumn": "donor_code",
+      "kind": "value_changed",
+      "observation": "cell-4",
+      "status": "unexpected"
+    },
+    {
+      "after": {
+        "kind": "integer",
+        "value": "1"
+      },
+      "before": {
+        "kind": "string",
+        "value": "001"
+      },
+      "column": "donor_code",
+      "destinationColumn": "donor_code",
+      "kind": "value_changed",
+      "observation": "cell-2",
+      "status": "unexpected"
+    }
+  ],
+  "detailsOmitted": 0,
+  "inputs": {
+    "after": {
+      "nativeSHA256": "def2fa38288efaaae57a2a18d497cd7a448ec079cc3f09c1dc9c0a20e1093a7f",
+      "snapshotSHA256": "28b5c8921d8ee4af7bddaa9fb6d63dc3d4ccbdbea5f614b0eb703a37305ae2f0"
+    },
+    "before": {
+      "nativeSHA256": "5a8a192617a199fb897fde5b07101d70f65cbe25fc83faf4849f0610cdfcd855",
+      "snapshotSHA256": "e1788cf4e0170d61f2453675508ff0f8144f7030c3864b9a9be8c1938a5b98d2"
+    },
+    "policySHA256": null
+  },
+  "schemaVersion": 1,
+  "shape": {
+    "after": {
+      "columns": 4,
+      "observations": 4
+    },
+    "before": {
+      "columns": 4,
+      "observations": 4
+    }
+  }
+}

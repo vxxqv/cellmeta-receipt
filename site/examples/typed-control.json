@@ -1,0 +1,42 @@
+{
+  "compatible": true,
+  "counts": {
+    "byKind": {
+      "row_reordered": 1
+    },
+    "expected": 1,
+    "unexpected": 0
+  },
+  "details": [
+    {
+      "afterObservation": "cell-2",
+      "beforeObservation": "cell-3",
+      "kind": "row_reordered",
+      "sharedPosition": 1,
+      "status": "expected"
+    }
+  ],
+  "detailsOmitted": 0,
+  "inputs": {
+    "after": {
+      "nativeSHA256": "777c682206f9eb97142989e925788baededc549e201931a9289dc69aa2da1a19",
+      "snapshotSHA256": "17ba2c09495f8988e8ca639991b2fd4c5b83718df13b3217ab6de635c1588958"
+    },
+    "before": {
+      "nativeSHA256": "5a8a192617a199fb897fde5b07101d70f65cbe25fc83faf4849f0610cdfcd855",
+      "snapshotSHA256": "e1788cf4e0170d61f2453675508ff0f8144f7030c3864b9a9be8c1938a5b98d2"
+    },
+    "policySHA256": "6be9748fb2308e7ee4393be4cb141dd9deab3765baaf93bc77f7122f8df137e9"
+  },
+  "schemaVersion": 1,
+  "shape": {
+    "after": {
+      "columns": 4,
+      "observations": 4
+    },
+    "before": {
+      "columns": 4,
+      "observations": 4
+    }
+  }
+}
