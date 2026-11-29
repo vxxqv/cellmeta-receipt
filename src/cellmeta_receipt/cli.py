@@ -39,7 +39,9 @@ def main(argv=None):
             after = load_snapshot(args.after)
             result = compare(before, after, load_policy(args.policy), max_details=args.max_details, counts_only=args.counts_only)
     except (InputError, OSError) as error:
-        message = "invalid axis input or options" if args.command == "check-axis" and args.counts_only else error
+        message = error
+        if args.counts_only:
+            message = "invalid axis input or options" if args.command == "check-axis" else "invalid comparison input or options"
         print(f"cellmeta-receipt: {message}", file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False))
