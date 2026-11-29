@@ -24,7 +24,7 @@ The axis and optional roster use plain UTF-8, one literal ID per line, with no h
 
 With metadata `001`, `1`, `O-3` and axis `O-3`, `001`, `1`, keyed binding passes and records one expected order change. Positional binding blocks at the first different shared position. If an export should contain exactly `O-3` and `001`, declare those IDs in the roster. A same-length export containing `O-3` and `1` then flags both the missing and unexpected axis IDs.
 
-The axis receipt has `receiptType: "observation-axis"` and `schemaVersion: 1`. It records `binding`, `scope`, `compatible`, `inputs` with exact SHA-256 fingerprints, `shape` with all three observation counts, and `counts` grouped by finding kind.
+The axis receipt has `receiptType: "observation-axis"` and `schemaVersion: 1`. It records `binding`, `scope`, `compatible`, `inputs` with exact SHA-256 fingerprints, `shape` with all three observation counts, and `counts` grouped by finding kind. [Axis receipt JSON Schema](../schemas/axis-receipt-v1.schema.json)
 
 | Finding | Meaning |
 | --- | --- |

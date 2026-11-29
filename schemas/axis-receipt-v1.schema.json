@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CellMeta Receipt observation-axis report v1",
+  "type": "object",
+  "required": ["schemaVersion", "receiptType", "compatible", "binding", "scope", "inputs", "shape", "counts", "detailsOmitted"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "receiptType": {"const": "observation-axis"},
+    "compatible": {"type": "boolean"},
+    "binding": {"enum": ["keyed", "positional"]},
+    "scope": {"enum": ["full", "selected"]},
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metadata", "axisSHA256", "expectedObservationsSHA256"],
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["snapshotSHA256", "nativeSHA256"],
+          "properties": {
+            "snapshotSHA256": {"$ref": "#/$defs/sha256"},
+            "nativeSHA256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+          }
+        },
+        "axisSHA256": {"$ref": "#/$defs/sha256"},
+        "expectedObservationsSHA256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metadataObservations", "axisObservations", "expectedObservations"],
+      "properties": {
+        "metadataObservations": {"$ref": "#/$defs/count"},
+        "axisObservations": {"$ref": "#/$defs/count"},
+        "expectedObservations": {"$ref": "#/$defs/count"}
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected", "unexpected", "byKind"],
+      "properties": {
+        "expected": {"$ref": "#/$defs/count"},
+        "unexpected": {"$ref": "#/$defs/count"},
+        "byKind": {
+          "type": "object",
+          "propertyNames": {"enum": ["missing_axis_observation", "missing_metadata_observation", "unexpected_axis_observation", "metadata_outside_selection", "row_reordered"]},
+          "additionalProperties": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "detailsOmitted": {"$ref": "#/$defs/count"},
+    "details": {"type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/finding"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "count": {"type": "integer", "minimum": 0},
+    "identity": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "status": {"enum": ["expected", "unexpected"]},
+    "finding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "status", "observation"],
+          "properties": {
+            "kind": {"enum": ["missing_axis_observation", "missing_metadata_observation", "unexpected_axis_observation", "metadata_outside_selection"]},
+            "status": {"$ref": "#/$defs/status"},
+            "observation": {"$ref": "#/$defs/identity"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "status", "sharedPosition", "metadataObservation", "axisObservation"],
+          "properties": {
+            "kind": {"const": "row_reordered"},
+            "status": {"$ref": "#/$defs/status"},
+            "sharedPosition": {"type": "integer", "minimum": 1},
+            "metadataObservation": {"$ref": "#/$defs/identity"},
+            "axisObservation": {"$ref": "#/$defs/identity"}
+          }
+        }
+      ]
+    }
+  }
+}
