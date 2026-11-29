@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CellMeta Receipt comparison report v1",
+  "type": "object",
+  "required": ["schemaVersion", "compatible", "inputs", "shape", "counts", "detailsOmitted"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "compatible": {"type": "boolean"},
+    "inputs": {"type": "object", "required": ["before", "after", "policySHA256"],
+      "additionalProperties": false,
+      "properties": {
+        "before": {"$ref": "#/$defs/input"}, "after": {"$ref": "#/$defs/input"},
+        "policySHA256": {"$ref": "#/$defs/digest"}
+      }},
+    "shape": {"type": "object", "required": ["before", "after"], "additionalProperties": false,
+      "properties": {"before": {"$ref": "#/$defs/shape"}, "after": {"$ref": "#/$defs/shape"}}},
+    "counts": {"type": "object", "required": ["expected", "unexpected", "byKind"], "additionalProperties": false,
+      "properties": {
+        "expected": {"$ref": "#/$defs/count"}, "unexpected": {"$ref": "#/$defs/count"},
+        "byKind": {"type": "object", "propertyNames": {"$ref": "#/$defs/kind"},
+          "additionalProperties": {"$ref": "#/$defs/count"}}
+      }},
+    "detailsOmitted": {"$ref": "#/$defs/count"},
+    "details": {"type": "array", "maxItems": 1000, "items": {"type": "object", "required": ["kind", "status"],
+      "properties": {"kind": {"$ref": "#/$defs/kind"}, "status": {"enum": ["expected", "unexpected"]}}}}
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "digest": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "shape": {"type": "object", "required": ["observations", "columns"], "additionalProperties": false,
+      "properties": {"observations": {"$ref": "#/$defs/count"}, "columns": {"$ref": "#/$defs/count"}}},
+    "input": {"type": "object", "required": ["snapshotSHA256", "nativeSHA256"], "additionalProperties": false,
+      "properties": {"snapshotSHA256": {"$ref": "#/$defs/digest"}, "nativeSHA256": {"$ref": "#/$defs/digest"}}},
+    "kind": {"enum": ["added_column", "added_observation", "category_policy_mismatch", "category_schema_changed",
+      "column_renamed", "kind_changed", "missing_column", "missing_observation", "row_reordered", "value_changed"]}
+  }
+}

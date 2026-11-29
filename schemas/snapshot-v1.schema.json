@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CellMeta Receipt metadata snapshot v1",
+  "type": "object",
+  "required": ["schemaVersion", "source", "columns", "observations"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "source": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"$ref": "#/$defs/identifier"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "versions": {"type": "object", "maxProperties": 32,
+          "propertyNames": {"$ref": "#/$defs/identifier"},
+          "additionalProperties": {"$ref": "#/$defs/identifier"}}
+      }
+    },
+    "columns": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "required": ["name", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"$ref": "#/$defs/identifier"},
+          "kind": {"enum": ["string", "integer", "number", "boolean", "category"]},
+          "ordered": {"type": "boolean"},
+          "levels": {"$ref": "#/$defs/levels"}
+        },
+        "if": {"properties": {"kind": {"const": "category"}}, "required": ["kind"]},
+        "then": {"required": ["ordered", "levels"]},
+        "else": {"not": {"anyOf": [{"required": ["ordered"]}, {"required": ["levels"]}]}}
+      }
+    },
+    "observations": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "required": ["id", "values"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/identifier"},
+          "values": {"type": "array", "maxItems": 256,
+            "items": {"type": ["string", "boolean", "null"], "maxLength": 4096}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "\\S"},
+    "levels": {"type": "array", "maxItems": 100000, "uniqueItems": true,
+      "items": {"type": "string", "maxLength": 4096}}
+  }
+}

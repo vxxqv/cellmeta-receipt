@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CellMeta Receipt comparison policy v1",
+  "type": "object",
+  "required": ["schemaVersion"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "allowRowReorder": {"type": "boolean", "default": false},
+    "columnMappings": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "required": ["from"],
+        "additionalProperties": false,
+        "properties": {
+          "from": {"$ref": "#/$defs/identifier"},
+          "to": {"$ref": "#/$defs/identifier"},
+          "allowKind": {
+            "type": "object", "required": ["from", "to"], "additionalProperties": false,
+            "properties": {
+              "from": {"enum": ["string", "integer", "number", "category"]},
+              "to": {"enum": ["string", "integer", "number", "category"]}
+            },
+            "enum": [
+              {"from": "category", "to": "string"}, {"from": "string", "to": "category"},
+              {"from": "integer", "to": "string"}, {"from": "string", "to": "integer"},
+              {"from": "integer", "to": "number"}, {"from": "number", "to": "integer"}
+            ]
+          },
+          "expectCategory": {
+            "type": "object", "required": ["ordered", "levels"], "additionalProperties": false,
+            "properties": {
+              "ordered": {"type": "boolean"},
+              "levels": {"type": "array", "maxItems": 100000, "uniqueItems": true,
+                "items": {"type": "string", "maxLength": 4096}}
+            }
+          }
+        },
+        "if": {"properties": {"allowKind": {"properties": {"to": {"const": "category"}}}}, "required": ["allowKind"]},
+        "then": {"required": ["expectCategory"]}
+      }
+    }
+  },
+  "$defs": {"identifier": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "\\S"}}
+}
