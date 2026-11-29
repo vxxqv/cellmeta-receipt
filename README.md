@@ -51,6 +51,11 @@ cellmeta-receipt check-axis metadata.json observations.tsv --binding keyed
 
 The command reports membership and order evidence without opening an assay. [Binding rules and worked examples](docs/axis-preflight.md) · [Single-cell handoff tutorial](https://vxxqv.github.io/guides/single-cell-handoff/)
 
+If the full ID sets already agree and a downstream tool reads rows in order, use
+`cellmeta-receipt align-axis metadata.json observations.tsv --output aligned.json`.
+The new typed snapshot follows the sidecar order, with each row matched by its
+literal ID. [Align and verify a derived snapshot](docs/axis-preflight.md#reorder-a-complete-metadata-snapshot)
+
 ## Expected changes remain visible
 
 The default comparison requires identical types, values, and relative order for shared observation IDs. Index and column spelling stay literal. `allowRowReorder` treats the observed relative reorder as expected. Missing and added IDs remain unexpected.
