@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Add `align-axis` to write a derived typed snapshot in exact observation order when both inputs contain the same literal IDs.
+- Preserve typed values and category declarations. Reject duplicate or different IDs and keep existing output files intact.
+- Bundle a synthetic alignment example and retain the existing comparison and axis receipt formats.
+
 ## 0.2.1
 
 - Keep invalid snapshot and policy details out of counts-only comparison diagnostics. A detailed comparison keeps the existing local diagnostics.
