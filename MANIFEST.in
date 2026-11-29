@@ -1,0 +1,8 @@
+include LICENSE README.md pyproject.toml
+recursive-include fixtures *.json *.md *.h5ad *.rds *.py *.R
+recursive-include integrations *.py *.R
+recursive-include schemas *.json
+recursive-include tests *.py
+prune .validation
+prune site
+global-exclude *.py[cod]
