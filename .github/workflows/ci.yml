@@ -42,6 +42,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
       - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
           r-version: '4.6.1'
@@ -57,6 +60,18 @@ jobs:
       - name: Check native metadata replacement
         run: |
           Rscript --vanilla -e 'stopifnot(getRversion() == "4.6.1", packageVersion("SummarizedExperiment") == "1.44.0", packageVersion("SingleCellExperiment") == "1.36.0")'
+          Rscript --vanilla tests/check_r_coldata_replacement.R
+      - name: Test the R helper from the Python source distribution
+        shell: bash
+        run: |
+          python -m pip install build==1.6.1
+          dist="$RUNNER_TEMP/cellmeta-dist"
+          source="$RUNNER_TEMP/cellmeta-source"
+          python -B -m build --sdist --outdir "$dist"
+          archives=("$dist"/cellmeta_receipt-*.tar.gz)
+          test "${#archives[@]}" -eq 1
+          python -m tarfile -e "${archives[0]}" "$source"
+          cd "$source"/cellmeta_receipt-*
           Rscript --vanilla tests/check_r_coldata_replacement.R
 
   viewer:
