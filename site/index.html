@@ -14,7 +14,11 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="shell masthead">
     <a class="brand" href="./"><span aria-hidden="true" class="mark"></span> CellMeta Receipt</a>
-    <nav aria-label="Main navigation"><a href="#viewer">Receipt viewer</a><a href="#guide">CLI guide</a></nav>
+    <nav aria-label="Main navigation">
+      <a href="#viewer">Receipt viewer</a>
+      <a href="#guide">CLI guide</a>
+      <a href="#r-helper">R helper</a>
+    </nav>
   </header>
   <main class="shell" id="main" tabindex="-1">
     <section class="hero" aria-labelledby="title">
@@ -96,9 +100,17 @@
       <div class="guide-sections">
         <section aria-labelledby="install-title">
           <h3 id="install-title">Install and export</h3>
-          <p>Use Python 3.11 or newer. Install the <a href="https://github.com/vxxqv/cellmeta-receipt/releases/latest">latest release wheel</a>, or run this command from the <a href="https://doi.org/10.5281/zenodo.24661662">archived source and fixtures</a>:</p>
+          <p>Use Python 3.11 or newer. Install the <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.4.0/cellmeta_receipt-0.4.0-py3-none-any.whl">v0.4.0 wheel</a>, or run this command from the unpacked <a href="https://doi.org/10.5281/zenodo.24666116">v0.4.0 source and fixtures</a>.</p>
           <pre><code>python -m pip install .</code></pre>
-          <p>The H5AD adapter reads <code>.obs</code>. The R adapter exports <code>colData()</code> and can export Seurat observation metadata from a trusted open object. The comparison works on typed snapshots of observation metadata.</p>
+          <p>The H5AD adapter reads <code>.obs</code>. The R snapshot exporter reads <code>colData()</code> or Seurat observation metadata from a trusted open object. The comparison works on typed snapshots of observation metadata.</p>
+        </section>
+        <section id="r-helper" aria-labelledby="r-helper-title">
+          <h3 id="r-helper-title">Replace column metadata in R</h3>
+          <p>Use the helper on an open SummarizedExperiment or SingleCellExperiment and a native S4Vectors DataFrame with observation IDs as row names. It requires a complete, unique ID match and puts the incoming rows in experiment order before replacing <code>colData()</code>. Assay values and order stay intact.</p>
+          <pre><code>source("integrations/replace_r_coldata.R")
+updated &lt;- cellmeta_replace_coldata(x, incoming)</code></pre>
+          <p>Run from the unpacked source root. Include any existing columns your workflow still needs, such as labels or size factors.</p>
+          <p><a href="https://github.com/vxxqv/cellmeta-receipt/blob/v0.4.0/docs/replace-r-coldata.md">Worked R example</a> · <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.4.0/cellmeta-receipt-v0.4.0-source.zip">Download v0.4.0 source ZIP</a> · <a href="https://doi.org/10.5281/zenodo.24666116">v0.4.0 archive DOI</a></p>
         </section>
         <section aria-labelledby="check-title">
           <h3 id="check-title">Compare the snapshots</h3>

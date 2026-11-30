@@ -81,6 +81,33 @@ def expect_axis(page, binding, compatible):
     expect(page.locator("#verdict-label")).to_have_text("Binding verdict")
 
 
+def expect_r_guide(page, url):
+    expect(page).to_have_url(url + "#r-helper")
+    helper = page.get_by_role("region", name="Replace column metadata in R")
+    expect(helper.get_by_role("heading")).to_be_in_viewport()
+    expect(helper.locator("pre")).to_contain_text('source("integrations/replace_r_coldata.R")')
+    repo = "https://github.com/vxxqv/cellmeta-receipt"
+    expect(helper.get_by_role("link", name="Worked R example")).to_have_attribute(
+        "href", repo + "/blob/v0.4.0/docs/replace-r-coldata.md",
+    )
+    expect(helper.get_by_role("link", name="Download v0.4.0 source ZIP")).to_have_attribute(
+        "href", repo + "/releases/download/v0.4.0/cellmeta-receipt-v0.4.0-source.zip",
+    )
+    expect(helper.get_by_role("link", name="v0.4.0 archive DOI")).to_have_attribute(
+        "href", "https://doi.org/10.5281/zenodo.24666116",
+    )
+
+
+def tab_to(page, target):
+    for _ in range(8):
+        if target.evaluate("element => element === document.activeElement"):
+            break
+        page.keyboard.press("Tab")
+    expect(target).to_be_focused()
+    assert target.evaluate("element => element.matches(':focus-visible')")
+    assert target.evaluate("element => getComputedStyle(element).outlineStyle") == "solid"
+
+
 def test_receipts(page, url, reports):
     errors = []
     requests = []
@@ -144,19 +171,26 @@ def test_receipts(page, url, reports):
     expect(page.locator("#provenance-label")).to_have_text("Snapshot and policy fingerprints")
     assert not errors, errors
 
+    page.get_by_role("link", name="R helper", exact=True).click()
+    expect_r_guide(page, url)
+
 
 def test_keyboard_mobile(page, url):
     page.emulate_media(forced_colors="active")
     page.goto(url)
     expect(page.locator("#receipt-source")).to_have_text("Flat TSV handoff")
+    link = page.get_by_role("link", name="R helper", exact=True)
+    tab_to(page, link)
+    page.keyboard.press("Enter")
+    expect_r_guide(page, url)
+    page.keyboard.press("Tab")
+    expect(page.get_by_role("link", name="Worked R example")).to_be_focused()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+
+    page.goto(url)
+    expect(page.locator("#receipt-source")).to_have_text("Flat TSV handoff")
     picker = page.get_by_role("combobox", name="Load worked case")
-    for _ in range(8):
-        if picker.evaluate("element => element === document.activeElement"):
-            break
-        page.keyboard.press("Tab")
-    expect(picker).to_be_focused()
-    assert picker.evaluate("element => element.matches(':focus-visible')")
-    assert picker.evaluate("element => getComputedStyle(element).outlineStyle") == "solid"
+    tab_to(page, picker)
     page.keyboard.press("End")
     expect_axis(page, "Positional", False)
     expect(page.locator("#detail-note")).to_contain_text("Counts-only receipt")
@@ -176,7 +210,7 @@ def main():
         browser = playwright.chromium.launch(executable_path=args.browser)
         test_receipts(browser.new_page(), url, reports)
         test_keyboard_mobile(browser.new_page(viewport={"width": 320, "height": 720}), url)
-        print(f"Chromium {browser.version}: both receipt formats, local privacy, keyboard, mobile, and forced colors passed.")
+        print(f"Chromium {browser.version}: receipt formats, native R links, local privacy, keyboard, mobile, and forced colors passed.")
         browser.close()
 
 
