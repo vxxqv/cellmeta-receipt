@@ -1,6 +1,6 @@
 # CellMeta Receipt
 
-[![CI](https://github.com/vxxqv/cellmeta-receipt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vxxqv/cellmeta-receipt/actions/workflows/ci.yml) [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665550.svg)](https://doi.org/10.5281/zenodo.24665550)
+[![CI](https://github.com/vxxqv/cellmeta-receipt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vxxqv/cellmeta-receipt/actions/workflows/ci.yml) [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24666116.svg)](https://doi.org/10.5281/zenodo.24666116)
 
 Check whether an AnnData, Seurat, or Bioconductor handoff preserved the metadata downstream software uses. Compare literal observation IDs, values, missingness, and declared category levels. Record expected transformations without losing the evidence.
 

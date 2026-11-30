@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Add an optional native R helper that replaces `colData` in an in-memory SummarizedExperiment or SingleCellExperiment by literal observation ID.
+- Require a complete one-to-one ID match before replacement. Preserve factor levels, typed missing values, and assay order and values.
+- Include the helper, a worked example, and the native regression test in the tagged source and source distribution.
+
 ## 0.3.0
 
 - Add `align-axis` to write a derived typed snapshot in exact observation order when both inputs contain the same literal IDs.

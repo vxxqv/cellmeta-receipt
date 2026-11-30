@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use CellMeta Receipt, cite the exact release."
 title: "CellMeta Receipt"
 type: software
-version: "0.3.0"
-doi: "10.5281/zenodo.24665550"
+version: "0.4.0"
+doi: "10.5281/zenodo.24666116"
 license: MIT
 date-released: 2026-11-30
 authors:
