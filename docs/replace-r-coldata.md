@@ -2,7 +2,20 @@
 
 Use `cellmeta_replace_coldata()` when a trusted in-memory SummarizedExperiment or SingleCellExperiment already has the correct column names and a separate metadata table has one row per observation. The native replacement setter can apply metadata in row order even when the table's names are in a different order. If the names disagree, assay columns can appear under the wrong names. [SummarizedExperiment issue #91](https://github.com/Bioconductor/SummarizedExperiment/issues/91) · [SummarizedExperiment vignette on dimension names](https://bioconductor.org/packages/3.24/bioc/vignettes/SummarizedExperiment/inst/doc/SummarizedExperiment.html)
 
-Source the helper from a CellMeta Receipt source checkout with SummarizedExperiment and S4Vectors installed. Use a native S4Vectors `DataFrame` and explicitly set its row names from your trusted observation IDs. A base R data frame is rejected because its automatic row numbers can look like observation IDs. [Bioconductor installation](https://bioconductor.org/install/)
+## Get the R helper
+
+The helper and native test ship in the [v0.4.0 tagged source](https://github.com/vxxqv/cellmeta-receipt/tree/v0.4.0) and both source archives. The Python wheel installs the command-line tool. Use one of these assets to run the R helper. [CellMeta Receipt v0.4.0 release](https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.4.0)
+
+| Asset | Contents |
+| --- | --- |
+| `cellmeta-receipt-v0.4.0-source.zip` | Exact release source tree, including the R helper, guide, and test. |
+| `cellmeta_receipt-0.4.0.tar.gz` | Python source distribution, including the same R helper, guide, and test. |
+
+Before extracting, compare the archive's SHA-256 with its entry in `SHA256SUMS.txt`. On Linux, use `sha256sum`. On macOS, use `shasum -a 256`. In PowerShell, use `Get-FileHash -Algorithm SHA256`.
+
+## Replace a synthetic table
+
+Open R at the root of the checkout or extracted archive with SummarizedExperiment and S4Vectors installed. Use a native S4Vectors `DataFrame` and explicitly set its row names from your trusted observation IDs. A base R data frame is rejected because its automatic row numbers can look like observation IDs. [Bioconductor installation](https://bioconductor.org/install/)
 
 ```r
 source("integrations/replace_r_coldata.R")

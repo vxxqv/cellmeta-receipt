@@ -12,7 +12,7 @@ from .inputs import InputError, load_observation_axis, load_policy, load_snapsho
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", action="version", version="cellmeta-receipt 0.3.0")
+    parser.add_argument("--version", action="version", version="cellmeta-receipt 0.4.0")
     subcommands = parser.add_subparsers(dest="command", required=True)
     check = subcommands.add_parser("check", help="compare two typed observation snapshots")
     check.add_argument("before")
