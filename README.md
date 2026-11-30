@@ -95,6 +95,8 @@ writeLines(cellmeta_snapshot(converted, columns = c("donor_code", "grade")), "co
 
 The synthetic Seurat replay used anndataR 1.2.3 and SeuratObject 5.4.0. A strict comparison found zero changes in four selected observation columns after conversion from H5AD. A separate Seurat control with deliberately altered metadata produced six findings. Assay values, feature metadata, embeddings, and coordinate alignment need separate validation. [Seurat fixture and commands](fixtures/seurat/README.md) · [AnnData metadata mapping](https://anndatar.scverse.org/reference/as_SingleCellExperiment.html) · [Seurat metadata mapping](https://anndatar.scverse.org/reference/as_Seurat.html)
 
+If you already have a replacement metadata table in R, the optional native helper checks that its row names match every observation ID and orders the replacement before assigning it to a SummarizedExperiment or SingleCellExperiment. [Replace column metadata by ID](docs/replace-r-coldata.md)
+
 ## Development
 
 Run `python -B -m unittest discover -s tests -v` after installing the package. The suite checks native hashes, exact numeric comparison, explicit policy changes, null semantics, literal keys, deterministic CLI output, and redacted counts.
