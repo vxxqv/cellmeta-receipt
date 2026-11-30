@@ -31,6 +31,34 @@ jobs:
       - run: python -B -m unittest discover -s tests -v
       - run: cellmeta-receipt check fixtures/before.json fixtures/after-control.json --policy fixtures/allow-row-reorder.json --counts-only
 
+  native-r:
+    name: Native R metadata replacement
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      R_BIOC_VERSION: '3.24'
+      R_BIOC_MIRROR: https://bioconductor.org
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          r-version: '4.6.1'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          packages: |
+            SummarizedExperiment=url::https://bioconductor.org/packages/3.24/bioc/src/contrib/SummarizedExperiment_1.44.0.tar.gz
+            SingleCellExperiment=url::https://bioconductor.org/packages/3.24/bioc/src/contrib/SingleCellExperiment_1.36.0.tar.gz
+          dependencies: '"hard"'
+          install-pandoc: false
+          install-quarto: false
+      - name: Check native metadata replacement
+        run: |
+          Rscript --vanilla -e 'stopifnot(getRversion() == "4.6.1", packageVersion("SummarizedExperiment") == "1.44.0", packageVersion("SingleCellExperiment") == "1.36.0")'
+          Rscript --vanilla tests/check_r_coldata_replacement.R
+
   viewer:
     name: Receipt viewer in Chromium
     runs-on: ubuntu-latest
