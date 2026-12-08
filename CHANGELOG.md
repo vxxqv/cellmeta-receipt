@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- Find the native R colData replacement walkthrough from the project website.
+- Check that the walkthrough link remains visible from the live examples page.
+
 ## 0.4.0
 
 - Add an optional native R helper that replaces `colData` in an in-memory SummarizedExperiment or SingleCellExperiment by literal observation ID.
