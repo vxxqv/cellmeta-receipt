@@ -25,6 +25,14 @@ cellmeta-receipt check fixtures/before.json fixtures/after-control.json --policy
 
 All four outputs use four synthetic observations and zero feature rows. The first and third rows demonstrate deliberate input paths. The converter result applies to the tested versions and fixture. [Fixtures and regeneration](fixtures/README.md)
 
+## Verify a saved comparison
+
+```sh
+cellmeta-receipt verify fixtures/before.json fixtures/after-control.json --policy fixtures/allow-row-reorder.json --counts-only --receipt fixtures/control-counts.json
+```
+
+The archived control should return `verified: true` and `recomputedCompatible: true`. A failed comparison can also replay exactly. [Read the replay guide](docs/replay.md) for CI checks and [verify-axis](docs/axis-preflight.md#replay-an-axis-receipt) for ordered exports.
+
 ## Check a handoff
 
 1. Export a typed observation snapshot before conversion and another from the converted object. Use the included H5AD and R exporters or create [snapshot JSON](schemas/snapshot-v1.schema.json) from your own metadata accessors.
