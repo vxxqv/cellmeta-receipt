@@ -2,6 +2,17 @@
 
 Use `check-axis` when metadata and an observation-indexed export will be consumed together. Separate before-and-after checks can each pass even when the two exports disagree about scope or row order. MuData, for example, explicitly maps global observations to their rows in each modality. [MuData observation map](https://github.com/scverse/mudata/blob/main/src/mudata/_core/mudata.py#L963) · [AnnData field reassignment issue](https://github.com/scverse/anndata/issues/713)
 
+## Replay an axis receipt
+
+From the project root, compare the bundled sidecar with the metadata and save a fresh result.
+
+```sh
+cellmeta-receipt check-axis fixtures/before.json fixtures/align-observations.tsv --binding keyed > axis.json
+cellmeta-receipt verify-axis fixtures/before.json fixtures/align-observations.tsv --binding keyed --receipt axis.json
+```
+
+Both commands should exit 0. Switching to positional binding on replay changes the treatment of the reordered rows and returns 1. For a selected roster, repeat the original `--expected-observations` option. See [verification outcomes](replay.md) for details.
+
 ## Choose the consumer’s binding
 
 ```sh

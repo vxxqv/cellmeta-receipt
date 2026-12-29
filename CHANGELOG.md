@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Recompute saved comparisons using `verify` and `verify-axis` with explicitly supplied inputs and options.
+- Report replay agreement separately from compatibility. Expose changed top-level fields without echoing observation values.
+- Add a saved control, a replay result schema and the Python helper `verify_receipt`. Existing check formats remain unchanged.
+
 ## 0.4.1
 
 - Find the native R colData replacement walkthrough from the project website.

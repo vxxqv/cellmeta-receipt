@@ -1,5 +1,18 @@
 # Synthetic fixture provenance
 
+## Saved control
+
+`control-counts.json` captures the JSON emitted by the command below. The four synthetic observations retain their metadata while the shared order changes once. The row-reorder policy marks that change as expected. The pinned file uses UTF-8 and LF.
+
+```sh
+cellmeta-receipt check before.json after-control.json --policy allow-row-reorder.json --counts-only
+cellmeta-receipt verify before.json after-control.json --policy allow-row-reorder.json --counts-only --receipt control-counts.json
+```
+
+Run these commands from the fixtures directory. Omitting the policy on replay changes both the counts and the input evidence and returns 1.
+
+## Source objects
+
 The fixture starts from four synthetic observation IDs and four metadata columns. The native H5AD has shape `4 × 0` with no `X` matrix. The three controlled RDS artifacts have `0 × 4` dimensions and no assay data. The independent anndataR output also has zero feature rows.
 
 | File | Origin |

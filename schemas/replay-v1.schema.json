@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CellMeta Receipt replay result v1",
+  "type": "object",
+  "required": [
+    "verified",
+    "recomputedCompatible",
+    "mismatchedFields",
+    "extraFieldCount"
+  ],
+  "properties": {
+    "verified": {
+      "type": "boolean"
+    },
+    "recomputedCompatible": {
+      "type": "boolean"
+    },
+    "mismatchedFields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "extraFieldCount": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}
