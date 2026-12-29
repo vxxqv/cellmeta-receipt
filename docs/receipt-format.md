@@ -2,6 +2,10 @@
 
 Keep both input snapshots, the policy, and the CellMeta Receipt release version with the detailed report. To repeat the comparison, run the same command against the exact snapshot and policy bytes.
 
+## Diagnose a replay mismatch
+
+Use [verify](replay.md) with the original comparison options. Changes to `inputs` can come from a line-ending change even if the same rows are present. Changes to `details` or `detailsOmitted` can result from different detail limits. Keep both receipts for inspection before changing the policy.
+
 ## Read the finding counts
 
 | Field | What it records |
